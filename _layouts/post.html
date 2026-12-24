@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% assign i18n = site.data.i18n[page.lang] %}
+{% assign localized_prefix = '' %}
+{% if page.lang == 'en' %}{% assign localized_prefix = '/en' %}{% endif %}
+<main>
+  <article class="article-wrap">
+    <header class="article-head">
+      <div class="eyebrow">News</div>
+      <div class="article-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{% if page.lang == 'en' %}{{ page.date | date: '%b %-d, %Y' }}{% else %}{{ page.date | date: '%Y.%m.%d' }}{% endif %}</time>
+        {% if page.category %}<span class="tag">{{ page.category }}</span>{% endif %}
+      </div>
+      <h1>{{ page.title }}</h1>
+    </header>
+    <div class="article-body">{{ content }}</div>
+    <footer class="article-footer"><a class="text-link" href="{{ localized_prefix | append: '/news/' | relative_url }}">&larr; {{ i18n.back_to_news }}</a></footer>
+  </article>
+</main>

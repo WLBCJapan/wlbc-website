@@ -1,0 +1,74 @@
+{% assign i18n = site.data.i18n[page.lang] %}
+{% assign localized_prefix = "" %}
+{% if page.lang == "en" %}{% assign localized_prefix = "/en" %}{% endif %}
+<main>
+<section class="home-hero" aria-labelledby="home-title">
+  <div class="home-hero-inner">
+    {% if page.lang == "en" %}
+    <h1 id="home-title" class="home-logo-title"><img class="home-logo" src="{{ '/assets/images/wlbc-logo.png' | relative_url }}" alt="{{ i18n.site_name }}" width="982" height="337"></h1>
+    <p class="home-subname home-ja-name" lang="ja"><span class="ja-name-part">無線LANブロードキャスト</span><wbr><span class="ja-name-part">推進コンソーシアム</span></p>
+    {% else %}
+    <img class="home-logo" src="{{ '/assets/images/wlbc-logo.png' | relative_url }}" alt="{{ site.data.i18n.en.site_name }}" lang="en" width="982" height="337">
+    <h1 id="home-title" class="home-ja-name"><span class="ja-name-part">無線LANブロードキャスト</span><wbr><span class="ja-name-part">推進コンソーシアム</span></h1>
+    {% endif %}
+  </div>
+</section>
+
+<div class="home-main">
+  <nav class="home-quick-links" aria-label="{{ i18n.nav_aria }}">
+    <a class="quick-link" href="{{ localized_prefix | append: '/about/' | relative_url }}">
+      <span class="quick-icon" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="24" cy="14" r="5"/>
+          <path d="M13 39v-4c0-6 5-10 11-10s11 4 11 10v4"/>
+          <circle cx="9" cy="21" r="4"/>
+          <path d="M4 38v-3c0-4 2-7 6-8"/>
+          <circle cx="39" cy="21" r="4"/>
+          <path d="M44 38v-3c0-4-2-7-6-8"/>
+        </svg>
+      </span>
+      <span class="quick-copy"><strong>{{ i18n.quick_about }}</strong><small>{{ i18n.quick_about_desc }}</small></span>
+      <svg class="quick-arrow" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+    </a>
+    <a class="quick-link" href="{{ localized_prefix | append: '/members/' | relative_url }}">
+      <span class="quick-icon" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m7 17 17-9 17 9-17 9z"/>
+          <path d="m7 25 17 9 17-9M7 33l17 9 17-9"/>
+        </svg>
+      </span>
+      <span class="quick-copy"><strong>{{ i18n.quick_members }}</strong><small>{% if site.members_public == true %}{{ i18n.quick_members_desc }}{% else %}{{ i18n.quick_members_desc_pending }}{% endif %}</small></span>
+      <svg class="quick-arrow" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+    </a>
+    <a class="quick-link" href="{{ localized_prefix | append: '/news/' | relative_url }}">
+      <span class="quick-icon" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 6h19l7 7v29H12z"/><path d="M31 6v8h7M18 22h15M18 29h15M18 36h10"/>
+        </svg>
+      </span>
+      <span class="quick-copy"><strong>{{ i18n.quick_news }}</strong><small>{{ i18n.quick_news_desc }}</small></span>
+      <svg class="quick-arrow" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+    </a>
+  </nav>
+
+  <section class="home-news" aria-labelledby="home-news-title">
+    <div class="home-news-heading">
+      <h2 id="home-news-title">{{ i18n.news_heading }}</h2>
+      <a class="home-news-more" href="{{ localized_prefix | append: '/news/' | relative_url }}">{{ i18n.news_more }} <span aria-hidden="true">›</span></a>
+    </div>
+    <div class="news-list home-news-list">
+      {% assign localized_posts = site.posts | where: 'lang', page.lang %}
+      {% for post in localized_posts limit: 3 %}
+      <a class="news-item" href="{{ post.url | relative_url }}">
+        <time class="news-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{% if page.lang == 'en' %}{{ post.date | date: '%b %-d, %Y' }}{% else %}{{ post.date | date: '%Y年%-m月%-d日' }}{% endif %}</time>
+        <span class="news-cat">{{ post.category }}</span>
+        <span class="news-title">{{ post.title }}</span>
+        <span class="news-arrow" aria-hidden="true">›</span>
+      </a>
+      {% else %}
+      <p class="empty">{{ i18n.no_news }}</p>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+</main>

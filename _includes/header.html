@@ -1,0 +1,31 @@
+{% assign i18n = site.data.i18n[page.lang] %}
+{% assign localized_prefix = '' %}
+{% if page.lang == 'en' %}{% assign localized_prefix = '/en' %}{% endif %}
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{{ localized_prefix | append: '/' | relative_url }}">
+      <img class="brand-mark" src="{{ '/assets/images/wlbc-mark.png' | relative_url }}" alt="" width="366" height="337">
+      <span class="brand-name">{% if page.lang == "ja" %}<span class="ja-name-part">無線LANブロードキャスト</span><wbr><span class="ja-name-part">推進コンソーシアム</span>{% else %}{{ i18n.site_name }}{% endif %}</span>
+    </a>
+    <div class="header-actions">
+      <nav class="site-nav" aria-label="{{ i18n.nav_aria }}">
+        <a href="{{ localized_prefix | append: '/about/' | relative_url }}">{{ i18n.nav_about }}</a>
+        <a href="{{ localized_prefix | append: '/technology/' | relative_url }}"{% if page.url == '/technology/' or page.url == '/en/technology/' %} aria-current="page"{% endif %}>{{ i18n.nav_technology }}</a>
+        <a href="{{ localized_prefix | append: '/members/' | relative_url }}">{{ i18n.nav_members }}</a>
+        <a href="{{ localized_prefix | append: '/news/' | relative_url }}">{{ i18n.nav_news }}</a>
+        <a href="{{ localized_prefix | append: '/contact/' | relative_url }}"{% if page.url == '/contact/' or page.url == '/en/contact/' %} aria-current="page"{% endif %}>{{ i18n.nav_contact }}</a>
+      </nav>
+      <nav class="language-switch" aria-label="Language">
+        {% if page.lang == 'en' %}
+        <a href="{{ page.alternate_url | default: '/' | relative_url }}" lang="ja" hreflang="ja">JA</a>
+        <span aria-hidden="true">/</span>
+        <span class="is-active" lang="en" aria-current="true">EN</span>
+        {% else %}
+        <span class="is-active" lang="ja" aria-current="true">JA</span>
+        <span aria-hidden="true">/</span>
+        <a href="{{ page.alternate_url | default: '/en/' | relative_url }}" lang="en" hreflang="en">EN</a>
+        {% endif %}
+      </nav>
+    </div>
+  </div>
+</header>

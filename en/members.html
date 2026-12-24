@@ -1,0 +1,31 @@
+---
+layout: page
+lang: en
+permalink: /en/members/
+alternate_url: /members/
+title: "Members"
+eyebrow: Members
+lead: "Members as of November 24, 2026. Listed in Japanese syllabary order within each membership category."
+members_page: true
+---
+{% if site.members_public == true %}
+{% assign member_types = site.data.members | map: 'type' | uniq %}
+{% for type in member_types %}
+{% assign type_en = 'Corporate and Organizational Members' %}
+{% if type == '個人' %}{% assign type_en = 'Individual Members' %}{% endif %}
+<section class="member-group" aria-labelledby="member-group-{{ forloop.index }}">
+  <h2 id="member-group-{{ forloop.index }}">{{ type_en }}</h2>
+  <div class="member-grid">
+    {% assign typed_members = site.data.members | where: 'type', type | sort: 'sort_kana' %}
+    {% for member in typed_members %}
+      <div class="member-card{% if type == '個人' %} member-card--individual{% endif %}">
+        <strong>{{ member.name_en | default: member.name | escape }}</strong>
+        {% if member.affiliation %}<small>{{ member.affiliation_en | default: member.affiliation | escape }}</small>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% else %}
+<p class="empty members-pending">Coming soon</p>
+{% endif %}

@@ -1,0 +1,29 @@
+---
+layout: page
+permalink: /members/
+title: "会員一覧"
+eyebrow: Members
+lead: "2026年11月24日時点の会員一覧です。会員区分ごとに五十音順で掲載しています。"
+lang: "ja"
+alternate_url: "/en/members/"
+members_page: true
+---
+{% if site.members_public == true %}
+{% assign member_types = site.data.members | map: 'type' | uniq %}
+{% for type in member_types %}
+<section class="member-group" aria-labelledby="member-group-{{ forloop.index }}">
+  <h2 id="member-group-{{ forloop.index }}">{{ type }}会員</h2>
+  <div class="member-grid">
+    {% assign typed_members = site.data.members | where: 'type', type | sort: 'sort_kana' %}
+    {% for member in typed_members %}
+      <div class="member-card{% if type == '個人' %} member-card--individual{% endif %}">
+        <strong>{{ member.name | escape }}</strong>
+        {% if member.affiliation %}<small>{{ member.affiliation | escape }}</small>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% else %}
+<p class="empty members-pending">準備中</p>
+{% endif %}

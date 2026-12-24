@@ -1,0 +1,21 @@
+---
+layout: page
+permalink: /news/
+title: "お知らせ"
+eyebrow: News
+lead: "会合、イベント、公開資料などの最新情報を掲載します。"
+lang: "ja"
+alternate_url: "/en/news/"
+---
+<div class="news-list">
+  {% assign localized_posts = site.posts | where: 'lang', page.lang %}
+  {% for post in localized_posts %}
+  <a class="news-item" href="{{ post.url | relative_url }}">
+    <time class="news-date">{{ post.date | date: '%Y.%m.%d' }}</time>
+    <span class="news-cat">{{ post.category }}</span>
+    <span class="news-title">{{ post.title }}</span><span class="news-arrow">&rarr;</span>
+  </a>
+  {% else %}
+  <p class="empty">{{ site.data.i18n[page.lang].no_news }}</p>
+  {% endfor %}
+</div>

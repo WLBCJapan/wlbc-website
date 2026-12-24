@@ -1,0 +1,21 @@
+---
+layout: page
+lang: en
+permalink: /en/news/
+alternate_url: /news/
+title: "News"
+eyebrow: News
+lead: "Announcements and updates from the consortium."
+---
+<div class="news-list">
+  {% assign localized_posts = site.posts | where: 'lang', page.lang %}
+  {% for post in localized_posts %}
+  <a class="news-item" href="{{ post.url | relative_url }}">
+    <time class="news-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+    <span class="news-cat">{{ post.category }}</span>
+    <span class="news-title">{{ post.title }}</span><span class="news-arrow" aria-hidden="true">&rarr;</span>
+  </a>
+  {% else %}
+  <p class="empty">No announcements have been published yet.</p>
+  {% endfor %}
+</div>

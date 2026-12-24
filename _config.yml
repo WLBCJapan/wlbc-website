@@ -1,0 +1,13 @@
+title: "無線LANブロードキャスト推進コンソーシアム"
+description: "無線LANブロードキャスト技術の普及・活用とデモンストレーションを推進するコンソーシアムです。"
+lang: ja
+timezone: Asia/Tokyo
+permalink: /news/:year/:month/:day/:title/
+markdown: kramdown
+# 会員一覧の公開可否（日本語・英語共通）
+members_public: false
+exclude:
+  - README.md
+  - OPERATION_CHECKLIST.md
+  - Gemfile
+  - Gemfile.lock

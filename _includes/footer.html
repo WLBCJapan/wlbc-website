@@ -1,0 +1,7 @@
+{% assign i18n = site.data.i18n[page.lang] %}
+<footer class="site-footer">
+  <div class="footer-inner">
+    <strong class="footer-brand">{{ i18n.site_name }}</strong>
+    <small class="footer-copyright">&copy; {{ site.time | date: '%Y' }} {{ i18n.site_name }}. All rights reserved.</small>
+  </div>
+</footer>

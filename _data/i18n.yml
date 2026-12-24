@@ -1,0 +1,45 @@
+ja:
+  site_name: 無線LANブロードキャスト推進コンソーシアム
+  nav_about: 概要
+  nav_technology: 技術概要
+  nav_members: 会員一覧
+  nav_news: お知らせ
+  nav_contact: お問い合わせ
+  home_lead: IEEE 802.11bcをはじめとする無線LANのブロードキャスト関連技術の普及・デモンストレーション・標準化の推進を通じて、社会での利活用拡大を目指す団体です。
+  quick_about: 概要
+  quick_about_desc: コンソーシアムの目的・活動内容
+  quick_members: 会員一覧
+  quick_members_desc: 参加会員のご紹介
+  quick_members_desc_pending: 準備中
+  quick_news: お知らせ
+  quick_news_desc: コンソーシアムからのお知らせ
+  news_heading: お知らせ
+  news_more: 一覧を見る
+  nav_label: JA
+  nav_aria: サイト内のご案内
+  back_to_news: お知らせ一覧へ
+  no_news: 現在、お知らせはありません。
+  site_description: 無線LANブロードキャスト推進コンソーシアムの公式サイトです。
+en:
+  site_name: Wireless LAN Broadcast Consortium
+  nav_about: About
+  nav_technology: Technology
+  nav_members: Members
+  nav_news: News
+  nav_contact: Contact
+  home_lead: The consortium promotes the dissemination, demonstration, and standardization of wireless LAN broadcast technologies,
+    including IEEE 802.11bc, to encourage their adoption in society.
+  quick_about: About
+  quick_about_desc: Purpose and activities
+  quick_members: Members
+  quick_members_desc: Participating organizations
+  quick_members_desc_pending: Coming soon
+  quick_news: News
+  quick_news_desc: Latest announcements
+  news_heading: News
+  news_more: View all
+  nav_label: EN
+  nav_aria: Site navigation
+  back_to_news: Back to news
+  no_news: No announcements have been published yet.
+  site_description: Official website of the Wireless LAN Broadcast Consortium.

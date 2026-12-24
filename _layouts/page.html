@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<main>
+  <section class="page-hero">
+    <div class="eyebrow">{{ page.eyebrow | default: 'Information' }}</div>
+    <h1>{{ page.title }}</h1>
+    {% if page.lead %}{% if page.members_page != true or site.members_public == true %}<p>{{ page.lead }}</p>{% endif %}{% endif %}
+  </section>
+  <section class="section" style="padding-top:30px">
+    {{ content }}
+  </section>
+</main>
